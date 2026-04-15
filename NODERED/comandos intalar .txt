@@ -1,0 +1,13 @@
+node --version
+npm --version
+
+//instalar
+npm install -g --unsafe-perm node-red
+
+
+//ejecutar
+node-red
+
+
+en explorador
+http://localhost:1880/

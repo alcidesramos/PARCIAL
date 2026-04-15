@@ -1,0 +1,199 @@
+[
+    {
+        "id": "d721f8fc2c09342b",
+        "type": "tab",
+        "label": "Flujo 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "db0a67f6adebf984",
+        "type": "serial in",
+        "z": "d721f8fc2c09342b",
+        "name": "",
+        "serial": "35bfb9ae1fd696dd",
+        "x": 790,
+        "y": 1140,
+        "wires": [
+            [
+                "9ca5a74708c4149a",
+                "6013cc3aacec5ea9",
+                "ddf3f0843fb94d40"
+            ]
+        ]
+    },
+    {
+        "id": "9ca5a74708c4149a",
+        "type": "ui_text_input",
+        "z": "d721f8fc2c09342b",
+        "name": "",
+        "label": "",
+        "tooltip": "",
+        "group": "4ce2adfd86bb8692",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "mode": "text",
+        "delay": 300,
+        "topic": "topic",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "msg",
+        "x": 1000,
+        "y": 1160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6013cc3aacec5ea9",
+        "type": "function",
+        "z": "d721f8fc2c09342b",
+        "name": "function 1",
+        "func": "let data = msg.payload;\n\n// Obtener el último valor guardado\nlet lastValue = context.get(\"vol1\") || 0;\n\nif (typeof data === \"string\") {\n\n    if (data.includes(\"vol1=\")) {\n        // formato vol1=valor*\n        let match = data.match(/vol1=(.*?)\\*/);\n\n        if (match && match[1] !== undefined) {\n            let value = parseFloat(match[1]);\n\n            if (!isNaN(value)) {\n                // Guardar el nuevo valor\n                context.set(\"vol1\", value);\n\n                msg.payload = value;\n                return msg;\n            }\n        }\n    }\n   msg.payload = lastValue;\n    return msg;\n}\n\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 980,
+        "y": 1260,
+        "wires": [
+            [
+                "6a8731e85b4d273f"
+            ]
+        ]
+    },
+    {
+        "id": "6a8731e85b4d273f",
+        "type": "ui_gauge",
+        "z": "d721f8fc2c09342b",
+        "name": "",
+        "group": "4ce2adfd86bb8692",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "gauge",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 10,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1230,
+        "y": 1200,
+        "wires": []
+    },
+    {
+        "id": "ddf3f0843fb94d40",
+        "type": "function",
+        "z": "d721f8fc2c09342b",
+        "name": "function 2",
+        "func": "\nlet data = msg.payload;\n\nif (typeof data === \"string\") {\n    if (data.includes(\"led1=on*\")) {\n        msg.payload = true;\n        return msg;\n    } else if (data.includes(\"led1=off*\")) {\n        msg.payload = false;\n        return msg;\n    }\n}\n\n// Si no coincide con nada, no devuelve mensaje\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 980,
+        "y": 1360,
+        "wires": [
+            [
+                "4b8e48c5c7bb36a4"
+            ]
+        ]
+    },
+    {
+        "id": "4b8e48c5c7bb36a4",
+        "type": "ui_led",
+        "z": "d721f8fc2c09342b",
+        "order": 2,
+        "group": "4ce2adfd86bb8692",
+        "width": 0,
+        "height": 0,
+        "label": "",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#c2bdbd",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "",
+        "x": 1150,
+        "y": 1380,
+        "wires": []
+    },
+    {
+        "id": "35bfb9ae1fd696dd",
+        "type": "serial-port",
+        "name": "ARZ",
+        "serialport": "COM2",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "20",
+        "bin": "false",
+        "out": "interbyte",
+        "addchar": "",
+        "responsetimeout": "1000"
+    },
+    {
+        "id": "4ce2adfd86bb8692",
+        "type": "ui_group",
+        "name": "ARZ",
+        "tab": "8a0d7ff4.015b48",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "8a0d7ff4.015b48",
+        "type": "ui_tab",
+        "name": "SISTEMAS EMBEBIDOS",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "81228cebe03f54b7",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.0.3",
+            "node-red-dashboard": "3.6.6",
+            "node-red-contrib-ui-led": "0.4.11"
+        }
+    }
+]

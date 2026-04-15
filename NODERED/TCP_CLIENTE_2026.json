@@ -1,0 +1,172 @@
+[
+    {
+        "id": "fd60330eb9b450e5",
+        "type": "tab",
+        "label": "Flujo 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "6dff640fe14e1591",
+        "type": "ui_gauge",
+        "z": "fd60330eb9b450e5",
+        "name": "",
+        "group": "bba557de.cde84",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "gauge",
+        "label": "v",
+        "format": "{{value | number:1}}",
+        "min": 0,
+        "max": "5.0",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 690,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "28695b9bb44aec96",
+        "type": "function",
+        "z": "fd60330eb9b450e5",
+        "name": "function 1",
+        "func": "let data = msg.payload;\n\n// Obtener el último valor guardado\nlet lastValue = context.get(\"vol1\") || 0;\n\nif (typeof data === \"string\") {\n\n    if (data.includes(\"vol1=\")) {\n        // formato vol1=valor*\n        let match = data.match(/vol1=(.*?)\\*/);\n\n        if (match && match[1] !== undefined) {\n            let value = parseFloat(match[1]);\n\n            if (!isNaN(value)) {\n                // Guardar el nuevo valor\n                context.set(\"vol1\", value);\n\n                msg.payload = value;\n                return msg;\n            }\n        }\n    }\n   msg.payload = lastValue;\n    return msg;\n}\n\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 140,
+        "wires": [
+            [
+                "6dff640fe14e1591"
+            ]
+        ]
+    },
+    {
+        "id": "9d61be7e7e1d4b11",
+        "type": "ui_led",
+        "z": "fd60330eb9b450e5",
+        "order": 2,
+        "group": "bba557de.cde84",
+        "width": 0,
+        "height": 0,
+        "label": "ROJO",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#dcdbdb",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#fd0d0d",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "",
+        "x": 570,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "b4ae9e935bba5a80",
+        "type": "function",
+        "z": "fd60330eb9b450e5",
+        "name": "function 2",
+        "func": "\nlet data = msg.payload;\n\nif (typeof data === \"string\") {\n    if (data.includes(\"led1=on*\")) {\n        msg.payload = true;\n        return msg;\n    } else if (data.includes(\"led1=off*\")) {\n        msg.payload = false;\n        return msg;\n    }\n}\n\n// Si no coincide con nada, no devuelve mensaje\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 240,
+        "wires": [
+            [
+                "9d61be7e7e1d4b11"
+            ]
+        ]
+    },
+    {
+        "id": "657b096cf676497b",
+        "type": "tcp in",
+        "z": "fd60330eb9b450e5",
+        "name": "",
+        "server": "client",
+        "host": "192.168.4.1",
+        "port": "200",
+        "datamode": "stream",
+        "datatype": "utf8",
+        "newline": "\\n",
+        "topic": "",
+        "trim": false,
+        "base64": false,
+        "tls": "",
+        "x": 150,
+        "y": 160,
+        "wires": [
+            [
+                "28695b9bb44aec96",
+                "b4ae9e935bba5a80"
+            ]
+        ]
+    },
+    {
+        "id": "c7288648c591e67d",
+        "type": "ui_spacer",
+        "z": "fd60330eb9b450e5",
+        "name": "spacer",
+        "group": "bba557de.cde84",
+        "order": 1,
+        "width": "4",
+        "height": "3"
+    },
+    {
+        "id": "bba557de.cde84",
+        "type": "ui_group",
+        "name": "Settings",
+        "tab": "8a0d7ff4.015b48",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "8a0d7ff4.015b48",
+        "type": "ui_tab",
+        "name": "SISTEMAS EMBEBIDOS",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "29f96e3f41b38406",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6",
+            "node-red-contrib-ui-led": "0.4.11"
+        }
+    }
+]
